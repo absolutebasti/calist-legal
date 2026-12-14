@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support · Calist</title>
+<meta name="description" content="Hilfe zu Calist: Kontakt, Abo kündigen, Käufe wiederherstellen und Konto löschen.">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="show-de">
+<header class="top">
+<a class="brand" href="./">CALI<b>ST</b></a>
+<nav class="langtoggle"><button data-l="de">DE</button><button data-l="en">EN</button></nav>
+</header>
+<main>
+<section class="lang lang-de">
+<h1>Support</h1>
+<p>Du hast eine Frage zu Calist oder etwas funktioniert nicht wie erwartet? Schreib uns an <a href="mailto:hello@torchtechnology.de?subject=Calist%20Support">hello@torchtechnology.de</a>. Hilfreich sind dein Gerät, die App-Version und eine kurze Beschreibung, was passiert ist.</p>
+<h2>Abo kündigen</h2>
+<p>Dein Abo verwaltest du in dem Store, in dem du es abgeschlossen hast. Auf dem iPhone öffnest du die Einstellungen, tippst oben auf deinen Namen und dann auf „Abonnements“. Bei Android öffnest du Google Play, tippst auf dein Profilbild und wählst „Zahlungen &amp; Abos“ und dann „Abos“. Das Löschen der App oder deines Kontos kündigt kein Abo.</p>
+<h2>Käufe wiederherstellen</h2>
+<p>Du hast ein neues Handy oder Calist neu installiert? Öffne in der App die Seite von Calist Pro und tippe dort auf „Wiederherstellen“. Nutze dafür dasselbe Apple- oder Google-Konto, mit dem du das Abo abgeschlossen hast.</p>
+<h2>Konto löschen</h2>
+<p>Wie du dein Konto in der App oder ohne App löschst und was dabei gelöscht wird, steht auf der Seite <a href="konto-loeschen.html">Konto löschen</a>.</p>
+<p class="muted">Anbieter: TORCHTECHNOLOGY LTD, siehe <a href="impressum.html">Impressum</a>.</p>
+</section>
+<section class="lang lang-en">
+<h1>Support</h1>
+<p>Have a question about Calist, or is something not working as it should? Write to us at <a href="mailto:hello@torchtechnology.de?subject=Calist%20support">hello@torchtechnology.de</a>. It helps to include your device, the app version and a short description of what happened.</p>
+<h2>Cancel your subscription</h2>
+<p>You manage your subscription in the store where you bought it. On iPhone, open Settings, tap your name at the top and then “Subscriptions”. On Android, open Google Play, tap your profile picture and choose “Payments &amp; subscriptions”, then “Subscriptions”. Deleting the app or your account does not cancel a subscription.</p>
+<h2>Restore purchases</h2>
+<p>New phone, or did you reinstall Calist? Open the Calist Pro page in the app and tap “Restore”. Use the same Apple or Google account you subscribed with.</p>
+<h2>Delete your account</h2>
+<p>How to delete your account in the app or without it, and what is deleted, is explained on the <a href="konto-loeschen.html">Delete account</a> page.</p>
+<p class="muted">Provider: TORCHTECHNOLOGY LTD, see the <a href="impressum.html">Legal Notice</a>.</p>
+</section>
+</main>
+<footer><a href="./">Calist</a><a href="datenschutz.html">Datenschutz / Privacy</a><a href="nutzungsbedingungen.html">Nutzungsbedingungen / Terms</a><a href="impressum.html">Impressum</a><a href="konto-loeschen.html">Konto löschen / Delete account</a><p class="muted">© 2026 TORCHTECHNOLOGY LTD · Calist</p></footer>
+<script>
+(function(){var b=document.body;function set(l){b.classList.remove('show-de','show-en');b.classList.add('show-'+l);document.documentElement.lang=l;document.querySelectorAll('.langtoggle button').forEach(function(x){x.classList.toggle('active',x.dataset.l===l)});try{localStorage.setItem('cl-lang',l)}catch(e){}}
+var q=/[?&]lang=(de|en)\b/.exec(location.search),s=null;try{s=localStorage.getItem('cl-lang')}catch(e){}
+var init=q?q[1]:(s||(((navigator.language||'de').toLowerCase().indexOf('de')===0)?'de':'en'));set(init);
+document.querySelectorAll('.langtoggle button').forEach(function(x){x.addEventListener('click',function(){set(x.dataset.l)})});})();
+</script>
+</body>
+</html>
