@@ -21,9 +21,10 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/favicon.png">
+<link rel="icon" href="img/favicon.png" sizes="64x64" type="image/png">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preload" href="fonts/Barlow-Black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Barlow-BlackItalic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="video/muscleup.webp" as="image">
 <style>
 /* Mobile first: the rules below are the phone. Larger layouts only add on top, through min-width.
@@ -31,6 +32,8 @@
 @font-face{font-family:Barlow;font-weight:900;font-style:normal;font-display:swap;src:url(fonts/Barlow-Black.woff2) format("woff2")}
 @font-face{font-family:Barlow;font-weight:700;font-style:normal;font-display:swap;src:url(fonts/Barlow-Bold.woff2) format("woff2")}
 @font-face{font-family:Barlow;font-weight:600;font-style:normal;font-display:swap;src:url(fonts/Barlow-SemiBold.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:900;font-style:italic;font-display:swap;src:url(fonts/Barlow-BlackItalic.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:700;font-style:italic;font-display:swap;src:url(fonts/Barlow-BoldItalic.woff2) format("woff2")}
 /* Palette: the app's tokens (docs/DESIGN.md in the app repo): ink, surface, hairline, textHi, textMid, volt, onVolt, gold. */
 :root{--ink:#0B0D10;--card:#14171C;--hair:#272D36;--paper:#F4F6F8;--muted:#98A2B3;--accent:#D8FF3A;--on-accent:#101403;--gold:#EFC75E;--page:1200px;--gutter:max(20px,env(safe-area-inset-left));--bar:56px}
 *{box-sizing:border-box}
@@ -39,6 +42,7 @@ body{margin:0;background:var(--ink);color:var(--paper);font:17px/1.5 -apple-syst
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 h1,h2,.num{font-family:Barlow,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:900;font-style:normal;letter-spacing:-.01em;margin:0;-webkit-hyphens:manual;hyphens:manual;text-wrap:balance}
+h1,h2{font-style:italic}
 h1{font-size:clamp(44px,13vw,112px);font-size:clamp(44px,min(13vw,10svh),112px);line-height:.96}
 h2{font-size:clamp(32px,9vw,60px);line-height:1.02}
 h3{font-size:17px;line-height:1.3;margin:0 0 4px}
@@ -64,9 +68,11 @@ video.fill.on{opacity:1}
 .nav.solid{background:rgba(11,13,16,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--hair)}
 .nav.open{background:var(--ink)}
 .bar{display:flex;align-items:center;gap:12px;max-width:calc(var(--page) + 2*var(--gutter));height:var(--bar);margin:0 auto;padding:0 var(--gutter)}
-.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
-.logo span{font:900 20px/1 Barlow,-apple-system,sans-serif;letter-spacing:.06em}
-.logo b{color:var(--accent);font-weight:900}
+/* Logo = the app's horizontal lockup (docs/DESIGN.md §1 in the app repo): HEX-C mark left, its opening facing CALIST
+   in Barlow Black Italic, one colour. Mark hex height 1.2 cap (cap = .7em), gap .5 cap, centred on the cap midline
+   (.05em below the line box centre at line-height 1). Wordmark never under 28 px; the HEX-C is never the C of CALIST. */
+.logo{display:inline-flex;align-items:center;gap:.35em;font:italic 900 28px/1 Barlow,-apple-system,sans-serif;letter-spacing:.02em;color:var(--paper);text-decoration:none}
+.logo .hexc{flex:none;width:.7335em;height:.84em;fill:var(--accent);transform:translateY(.05em)}
 .links{display:none;gap:4px;margin:0;padding:0;list-style:none}
 .links a{display:block;padding:8px 12px;border-radius:999px;font-size:14px;font-weight:500;line-height:20px;color:rgba(255,255,255,.86);text-decoration:none;transition:background .2s ease,color .2s ease}
 .links a:hover{background:rgba(255,255,255,.12);color:#fff}
@@ -83,7 +89,8 @@ video.fill.on{opacity:1}
 /* 44 px touch target; the negative margin puts the icon itself on the page edge. */
 .burger{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-13px;padding:0;border:0;background:none;color:#fff;cursor:pointer}
 .burger svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;fill:none}
-.cta,.menu-get{align-items:center;justify-content:center;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.cta,.menu-get{align-items:center;justify-content:center;border-radius:999px;background:var(--accent);color:var(--on-accent);font:italic 700 15px/1 Barlow,-apple-system,sans-serif;letter-spacing:.01em;text-decoration:none;white-space:nowrap}
+.cta{background:var(--paper);color:var(--ink)}
 .cta{display:none;position:relative;height:36px;padding:0 16px}
 .cta:after{content:"";position:absolute;inset:-4px 0}
 .menu{display:none;max-height:calc(100vh - var(--bar));max-height:calc(100svh - var(--bar));overflow-y:auto;margin:0;padding:0 var(--gutter) 16px;list-style:none}
@@ -93,7 +100,7 @@ video.fill.on{opacity:1}
 .menu .langs{display:flex;gap:8px;padding:12px 0 4px;border-top:1px solid var(--hair)}
 .menu .langs button{flex:1;height:44px;border:1px solid var(--hair);border-radius:12px;background:none;color:var(--muted);font:inherit;font-size:16px;cursor:pointer}
 .menu .langs button[aria-pressed=true]{border-color:var(--paper);color:var(--paper)}
-.menu-get{display:flex;height:48px;margin-top:12px;font-size:16px}
+.menu-get{display:flex;height:48px;margin-top:12px;font-size:17px}
 
 /* Hero on a phone: Kali's Muscle-Up stands above the copy and fades out at its edges into the page. */
 .hero{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;color:#fff;padding:calc(var(--bar) + 24px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom))}
@@ -201,6 +208,7 @@ video.fill.on{opacity:1}
 footer{padding:40px var(--gutter) calc(112px + env(safe-area-inset-bottom));text-align:center;font-size:14px;color:var(--muted);border-top:1px solid var(--hair)}
 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 12px;margin-bottom:12px}
 footer a{color:var(--muted);text-decoration:none}
+footer .logo{margin-bottom:14px;color:var(--paper)}
 footer nav a{display:block;padding:11px 8px}
 footer a:hover{color:var(--paper)}
 .fine{max-width:44em;margin:10px auto 0;font-size:12px;line-height:1.45}
@@ -314,7 +322,7 @@ footer a:hover{color:var(--paper)}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="laurel" viewBox="0 0 16 34" fill="currentColor"><path d="M12.14 33.49A17 17 0 0 1 11.16 2.3" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><ellipse transform="translate(7.81 4.38) rotate(119.88)" cx="-3.38" rx="3.75" ry="1.7"/><ellipse transform="translate(2.97 10.54) rotate(93.24)" cx="-2.97" rx="3.3" ry="1.52"/><ellipse transform="translate(1.41 18.21) rotate(66.6)" cx="-2.56" rx="2.85" ry="1.35"/><ellipse transform="translate(3.45 25.78) rotate(39.96)" cx="-2.16" rx="2.4" ry="1.18"/><ellipse transform="translate(8.67 31.62) rotate(13.32)" cx="-1.75" rx="1.95" ry="1"/></symbol><symbol id="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27l4.15 2.51c.76.46 1.69-.22 1.49-1.08l-1.1-4.72 3.67-3.18c.67-.58.31-1.68-.57-1.75l-4.83-.41-1.89-4.46c-.34-.81-1.5-.81-1.84 0L9.19 8.63l-4.83.41c-.88.07-1.24 1.17-.57 1.75l3.67 3.18-1.1 4.72c-.2.86.73 1.54 1.49 1.08L12 17.27z"/></symbol></svg>
 <header class="nav" id="nav">
   <div class="bar">
-    <a class="logo" href="./" aria-label="Calist"><span>CALI<b>ST</b></span></a>
+    <a class="logo" href="./" aria-label="Calist"><svg class="hexc" viewBox="6.405 2 52.39 60" aria-hidden="true"><path d="M58.795 13.085 L41.951 2.000 L12.782 17.000 L6.405 47.000 L29.198 62.000 L50.754 50.915 L52.668 41.908 L35.154 50.915 L20.783 41.457 L24.804 22.543 L43.195 13.085 L56.880 22.092 Z"/></svg><span>CALIST</span></a>
     <ul class="links"><li><a href="#funktionen" data-en="Features">Funktionen</a></li><li><a href="#skills">Skills</a></li><li><a href="#neu" data-en="What's new">Neu</a></li><li><a href="support.html">Support</a></li></ul>
     <div class="tools">
       <div class="langsel" id="langsel">
@@ -463,6 +471,7 @@ footer a:hover{color:var(--paper)}
 </div>
 
 <footer>
+  <a class="logo" href="./" aria-label="Calist"><svg class="hexc" viewBox="6.405 2 52.39 60" aria-hidden="true"><path d="M58.795 13.085 L41.951 2.000 L12.782 17.000 L6.405 47.000 L29.198 62.000 L50.754 50.915 L52.668 41.908 L35.154 50.915 L20.783 41.457 L24.804 22.543 L43.195 13.085 L56.880 22.092 Z"/></svg><span>CALIST</span></a>
   <nav aria-label="Seiten" data-en-label="Pages"><a href="support.html">Support</a><a href="datenschutz.html" data-en="Privacy">Datenschutz</a><a href="nutzungsbedingungen.html" data-en="Terms">Nutzungsbedingungen</a><a href="impressum.html" data-en="Legal notice">Impressum</a><a href="konto-loeschen.html" data-en="Delete account">Konto löschen</a></nav>
   <p>© 2026 TORCHTECHNOLOGY LTD · <a href="mailto:hello@torchtechnology.de">hello@torchtechnology.de</a></p>
   <p class="fine" data-en="App screens show sample data.">App-Screens mit Beispieldaten.</p>
