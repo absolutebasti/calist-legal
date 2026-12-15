@@ -20,11 +20,10 @@ sees only its own store button.
   The pill shows only with at least 5 ratings and an average of 4.0 or more, without a count.
 - **Language:** `?lang=de|en` forces one, then the last choice (`localStorage` key `cl-lang`, shared with the legal
   pages), then the browser. No cookies, no tracking, no third-party requests.
-- **Logo:** the app's horizontal lockup on every page: the volt HEX-C mark left, `CALIST` in Barlow Black Italic
-  right, one colour, 28 px (its minimum). The HEX-C is never the C of CALIST and never right of the wordmark. Where
-  volt is already used in the same row the button turns white, the mark stays volt. Favicon = the HEX-C tile
-  (`img/favicon.svg`, `img/favicon.png`); the home-screen icon and the large tiles keep the app icon (Kali).
-  Source of truth: the app's brand rules and `tool/branding/` in the app repo.
+- **Logo:** the original Calist mark on every page: the first app icon's upright volt hexagon ring with an italic C
+  inside, left of `CALIST` in Barlow Black Italic, one colour, 28 px. Favicon = that mark on an ink tile
+  (`img/favicon.svg`, `img/favicon.png`); the home-screen icon and the large tiles keep today's app icon (Kali).
+  Never the "HEX-C" (a hexagon opened and morphed into a C): it was rejected and is not a Calist logo.
 - Fonts: Barlow (SIL Open Font License, `fonts/OFL-Barlow.txt`), self-hosted. Headlines are Black Italic like the app.
 
 ## Legal and help pages

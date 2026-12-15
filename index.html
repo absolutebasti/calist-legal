@@ -68,11 +68,11 @@ video.fill.on{opacity:1}
 .nav.solid{background:rgba(11,13,16,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--hair)}
 .nav.open{background:var(--ink)}
 .bar{display:flex;align-items:center;gap:12px;max-width:calc(var(--page) + 2*var(--gutter));height:var(--bar);margin:0 auto;padding:0 var(--gutter)}
-/* Logo = the app's horizontal lockup (docs/DESIGN.md §1 in the app repo): HEX-C mark left, its opening facing CALIST
-   in Barlow Black Italic, one colour. Mark hex height 1.2 cap (cap = .7em), gap .5 cap, centred on the cap midline
-   (.05em below the line box centre at line-height 1). Wordmark never under 28 px; the HEX-C is never the C of CALIST. */
-.logo{display:inline-flex;align-items:center;gap:.35em;font:italic 900 28px/1 Barlow,-apple-system,sans-serif;letter-spacing:.02em;color:var(--paper);text-decoration:none}
-.logo .hexc{flex:none;width:.7335em;height:.84em;fill:var(--accent);transform:translateY(.05em)}
+/* Logo = the original Calist mark (the first app icon): an upright volt hexagon ring with an italic C inside, left of
+   CALIST in Barlow Black Italic, one colour. The mark sits on the cap midline (.05em below the line box centre).
+   Never the "HEX-C" (a hexagon opened and morphed into a C): Sebastian rejected it, it is not a Calist logo. */
+.logo{display:inline-flex;align-items:center;gap:.4em;font:italic 900 28px/1 Barlow,-apple-system,sans-serif;letter-spacing:.02em;color:var(--paper);text-decoration:none}
+.logo .logomark{flex:none;width:.996em;height:1.15em;fill:var(--accent);transform:translateY(.05em)}
 .links{display:none;gap:4px;margin:0;padding:0;list-style:none}
 .links a{display:block;padding:8px 12px;border-radius:999px;font-size:14px;font-weight:500;line-height:20px;color:rgba(255,255,255,.86);text-decoration:none;transition:background .2s ease,color .2s ease}
 .links a:hover{background:rgba(255,255,255,.12);color:#fff}
@@ -322,7 +322,7 @@ footer a:hover{color:var(--paper)}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="laurel" viewBox="0 0 16 34" fill="currentColor"><path d="M12.14 33.49A17 17 0 0 1 11.16 2.3" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><ellipse transform="translate(7.81 4.38) rotate(119.88)" cx="-3.38" rx="3.75" ry="1.7"/><ellipse transform="translate(2.97 10.54) rotate(93.24)" cx="-2.97" rx="3.3" ry="1.52"/><ellipse transform="translate(1.41 18.21) rotate(66.6)" cx="-2.56" rx="2.85" ry="1.35"/><ellipse transform="translate(3.45 25.78) rotate(39.96)" cx="-2.16" rx="2.4" ry="1.18"/><ellipse transform="translate(8.67 31.62) rotate(13.32)" cx="-1.75" rx="1.95" ry="1"/></symbol><symbol id="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27l4.15 2.51c.76.46 1.69-.22 1.49-1.08l-1.1-4.72 3.67-3.18c.67-.58.31-1.68-.57-1.75l-4.83-.41-1.89-4.46c-.34-.81-1.5-.81-1.84 0L9.19 8.63l-4.83.41c-.88.07-1.24 1.17-.57 1.75l3.67 3.18-1.1 4.72c-.2.86.73 1.54 1.49 1.08L12 17.27z"/></symbol></svg>
 <header class="nav" id="nav">
   <div class="bar">
-    <a class="logo" href="./" aria-label="Calist"><svg class="hexc" viewBox="6.405 2 52.39 60" aria-hidden="true"><path d="M58.795 13.085 L41.951 2.000 L12.782 17.000 L6.405 47.000 L29.198 62.000 L50.754 50.915 L52.668 41.908 L35.154 50.915 L20.783 41.457 L24.804 22.543 L43.195 13.085 L56.880 22.092 Z"/></svg><span>CALIST</span></a>
+    <a class="logo" href="./" aria-label="Calist"><svg class="logomark" viewBox="-337.7 -390 675.5 780" aria-hidden="true"><path fill-rule="evenodd" d="M0.0 -390.0 L337.7 -195.0 L337.7 195.0 L0.0 390.0 L-337.7 195.0 L-337.7 -195.0 Z M-289.7 -167.3 L-289.7 167.3 L0.0 334.6 L289.7 167.3 L289.7 -167.3 L0.0 -334.6 Z"/><path d="M-113.4 55.7Q-113.4 45.3 -112.6 40.1L-102.6 -40.9Q-99 -71.3 -82.8 -94.6Q-66.5 -117.8 -40.7 -130.7Q-14.8 -143.5 17.2 -143.5Q61.7 -143.5 87.6 -121.1Q113.4 -98.6 113.4 -60.5Q113.4 -56.5 112.6 -46.9Q112.6 -45.3 110.8 -44.1Q109 -42.9 106.6 -42.5L44.5 -38.5H43.3Q38.5 -38.5 39.3 -42.9Q39.7 -44.9 39.7 -48.9Q39.7 -62.9 31.7 -70.9Q23.6 -79 9.6 -79Q-6 -79 -16.6 -69.1Q-27.3 -59.3 -29.3 -42.9L-39.7 43.3Q-40.1 45.3 -40.1 49.3Q-40.1 62.9 -31.9 70.9Q-23.6 79 -10 79Q5.6 79 16 69.1Q26.5 59.3 28.5 43.3Q28.9 41.3 30.5 39.9Q32.1 38.5 34.9 38.9L96.2 42.1Q101.8 42.9 101.4 46.1Q97.8 75 81.8 97Q65.7 119 39.9 131.3Q14 143.5 -18 143.5Q-62.1 143.5 -87.8 119.7Q-113.4 95.8 -113.4 55.7Z"/></svg><span>CALIST</span></a>
     <ul class="links"><li><a href="#funktionen" data-en="Features">Funktionen</a></li><li><a href="#skills">Skills</a></li><li><a href="#neu" data-en="What's new">Neu</a></li><li><a href="support.html">Support</a></li></ul>
     <div class="tools">
       <div class="langsel" id="langsel">
@@ -471,7 +471,7 @@ footer a:hover{color:var(--paper)}
 </div>
 
 <footer>
-  <a class="logo" href="./" aria-label="Calist"><svg class="hexc" viewBox="6.405 2 52.39 60" aria-hidden="true"><path d="M58.795 13.085 L41.951 2.000 L12.782 17.000 L6.405 47.000 L29.198 62.000 L50.754 50.915 L52.668 41.908 L35.154 50.915 L20.783 41.457 L24.804 22.543 L43.195 13.085 L56.880 22.092 Z"/></svg><span>CALIST</span></a>
+  <a class="logo" href="./" aria-label="Calist"><svg class="logomark" viewBox="-337.7 -390 675.5 780" aria-hidden="true"><path fill-rule="evenodd" d="M0.0 -390.0 L337.7 -195.0 L337.7 195.0 L0.0 390.0 L-337.7 195.0 L-337.7 -195.0 Z M-289.7 -167.3 L-289.7 167.3 L0.0 334.6 L289.7 167.3 L289.7 -167.3 L0.0 -334.6 Z"/><path d="M-113.4 55.7Q-113.4 45.3 -112.6 40.1L-102.6 -40.9Q-99 -71.3 -82.8 -94.6Q-66.5 -117.8 -40.7 -130.7Q-14.8 -143.5 17.2 -143.5Q61.7 -143.5 87.6 -121.1Q113.4 -98.6 113.4 -60.5Q113.4 -56.5 112.6 -46.9Q112.6 -45.3 110.8 -44.1Q109 -42.9 106.6 -42.5L44.5 -38.5H43.3Q38.5 -38.5 39.3 -42.9Q39.7 -44.9 39.7 -48.9Q39.7 -62.9 31.7 -70.9Q23.6 -79 9.6 -79Q-6 -79 -16.6 -69.1Q-27.3 -59.3 -29.3 -42.9L-39.7 43.3Q-40.1 45.3 -40.1 49.3Q-40.1 62.9 -31.9 70.9Q-23.6 79 -10 79Q5.6 79 16 69.1Q26.5 59.3 28.5 43.3Q28.9 41.3 30.5 39.9Q32.1 38.5 34.9 38.9L96.2 42.1Q101.8 42.9 101.4 46.1Q97.8 75 81.8 97Q65.7 119 39.9 131.3Q14 143.5 -18 143.5Q-62.1 143.5 -87.8 119.7Q-113.4 95.8 -113.4 55.7Z"/></svg><span>CALIST</span></a>
   <nav aria-label="Seiten" data-en-label="Pages"><a href="support.html">Support</a><a href="datenschutz.html" data-en="Privacy">Datenschutz</a><a href="nutzungsbedingungen.html" data-en="Terms">Nutzungsbedingungen</a><a href="impressum.html" data-en="Legal notice">Impressum</a><a href="konto-loeschen.html" data-en="Delete account">Konto löschen</a></nav>
   <p>© 2026 TORCHTECHNOLOGY LTD · <a href="mailto:hello@torchtechnology.de">hello@torchtechnology.de</a></p>
   <p class="fine" data-en="App screens show sample data.">App-Screens mit Beispieldaten.</p>
