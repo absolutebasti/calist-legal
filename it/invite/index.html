@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0D10">
+<meta name="robots" content="noindex">
+<title>Allenati con me su Calist · Calist</title>
+<meta name="description" content="Allenamento calisthenics con skill, forza e community. Apri l’invito e collegati con il codice amico.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calist">
+<meta property="og:url" content="https://calist.torchtechnology.de/it/invite/">
+<meta property="og:title" content="Allenati con me su Calist">
+<meta property="og:description" content="Allenamento calisthenics con skill, forza e community. Apri l’invito e collegati con il codice amico.">
+<meta property="og:image" content="https://calist.torchtechnology.de/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6778558156">
+<link rel="icon" href="/img/favicon.png" sizes="64x64" type="image/png">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="/fonts/Barlow-BlackItalic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<style>
+.invite{max-width:520px;text-align:center;padding-top:8vh}
+.invite h1{font:italic 900 clamp(34px,9vw,54px)/1.05 Barlow,-apple-system,sans-serif;margin:0 0 14px;color:var(--paper)}
+.invite .lead{color:var(--muted);margin:0 auto 28px;max-width:30em}
+.card{background:var(--raised);border:1px solid var(--line);border-radius:22px;padding:22px 20px 24px;margin:0 0 30px}
+.card .label{display:block;color:var(--muted);font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.card .code{display:block;white-space:nowrap;font:italic 900 clamp(26px,8vw,44px)/1.2 Barlow,-apple-system,sans-serif;letter-spacing:.04em;color:var(--volt);margin:6px 0 18px;word-spacing:.15em}
+.card .btns{display:flex;flex-direction:column;gap:12px}
+.card button.btn{font:inherit;font-weight:600;cursor:pointer;background:none}
+.steps{text-align:left;margin:0 auto;max-width:28em}
+.steps h2{font-size:18px;color:var(--paper);margin:0 0 10px;text-align:center}
+.steps ol{margin:0 0 22px;padding-left:1.3em;color:var(--text)}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.badges img{display:block;height:52px;width:auto}
+.bad{display:none}
+.nocode .card,.nocode .lead{display:none}.nocode .bad{display:block;color:var(--paper);margin:0 0 28px}
+[data-dev=android] .open{display:none}
+[data-dev=ios] .badges a[href*="play.google.com"],[data-dev=android] .badges a[href*="apps.apple.com"]{display:none}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="/" aria-label="Calist"><svg class="logomark" viewBox="-337.7 -390 675.5 780" aria-hidden="true"><path fill-rule="evenodd" d="M0.0 -390.0 L337.7 -195.0 L337.7 195.0 L0.0 390.0 L-337.7 195.0 L-337.7 -195.0 Z M-289.7 -167.3 L-289.7 167.3 L0.0 334.6 L289.7 167.3 L289.7 -167.3 L0.0 -334.6 Z"/><path d="M-113.4 55.7Q-113.4 45.3 -112.6 40.1L-102.6 -40.9Q-99 -71.3 -82.8 -94.6Q-66.5 -117.8 -40.7 -130.7Q-14.8 -143.5 17.2 -143.5Q61.7 -143.5 87.6 -121.1Q113.4 -98.6 113.4 -60.5Q113.4 -56.5 112.6 -46.9Q112.6 -45.3 110.8 -44.1Q109 -42.9 106.6 -42.5L44.5 -38.5H43.3Q38.5 -38.5 39.3 -42.9Q39.7 -44.9 39.7 -48.9Q39.7 -62.9 31.7 -70.9Q23.6 -79 9.6 -79Q-6 -79 -16.6 -69.1Q-27.3 -59.3 -29.3 -42.9L-39.7 43.3Q-40.1 45.3 -40.1 49.3Q-40.1 62.9 -31.9 70.9Q-23.6 79 -10 79Q5.6 79 16 69.1Q26.5 59.3 28.5 43.3Q28.9 41.3 30.5 39.9Q32.1 38.5 34.9 38.9L96.2 42.1Q101.8 42.9 101.4 46.1Q97.8 75 81.8 97Q65.7 119 39.9 131.3Q14 143.5 -18 143.5Q-62.1 143.5 -87.8 119.7Q-113.4 95.8 -113.4 55.7Z"/></svg><span>CALIST</span></a>
+</header>
+<main class="invite">
+<h1>Allenati con me su Calist</h1>
+<p class="lead">Ecco il tuo invito a Calist. Il codice amico vi collega nell’app.</p>
+<p class="bad">Questo link non contiene un codice valido. Chiedi un nuovo invito.</p>
+<div class="card">
+<span class="label">Codice amico</span>
+<span class="code" id="code">············</span>
+<div class="btns">
+<a class="btn primary open" id="open" href="calist://invite/">Apri in Calist</a>
+<button class="btn secondary" type="button" id="copy" data-done="Codice copiato">Copia codice</button>
+</div>
+</div>
+<section class="steps">
+<h2>Non hai ancora l’app?</h2>
+<ol><li>Scarica Calist dall’App Store o da Google Play.</li><li>Poi apri di nuovo questo link oppure incolla il codice in Community → Amici.</li></ol>
+<div class="badges"><a class="badge" href="https://apps.apple.com/app/id6778558156"><img src="/img/app-store-en.svg" alt="App Store" width="156" height="52"></a><a class="badge" href="https://play.google.com/store/apps/details?id=de.calist.calist"><img src="/img/google-play-en.png" alt="Google Play" width="175" height="52"></a></div>
+</section>
+</main>
+<footer>
+<nav aria-label="Imprint"><a href="/impressum.html?lang=en">Imprint</a><a href="/datenschutz.html?lang=en">Privacy</a><a href="/support.html?lang=en">Support</a></nav>
+<p>© 2026 TORCHTECHNOLOGY LTD</p>
+</footer>
+<script>
+(function(){
+  var ua=navigator.userAgent,root=document.documentElement;
+  root.dataset.dev=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(ua)?'android':'other';
+  var all=new URLSearchParams(location.search).getAll('code');
+  var code=all.length===1&&/^[A-Fa-f0-9]{12}$/.test(all[0])?all[0].toUpperCase():null;
+  if(!code){document.body.classList.add('nocode');return;}
+  document.getElementById('code').textContent=code.replace(/(.{4})(?=.)/g,'$1 ');
+  document.getElementById('open').href='calist://invite/'+code;
+  var copy=document.getElementById('copy');
+  copy.addEventListener('click',function(){
+    var done=function(){copy.textContent=copy.dataset.done;};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done,function(){});}
+  });
+})();
+</script>
+</body>
+</html>
