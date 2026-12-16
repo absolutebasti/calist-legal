@@ -1,0 +1,23 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "YPWP5W574Q.de.calist.calist"
+        ],
+        "components": [
+          {
+            "/": "/invite/*",
+            "?": { "code": "?*" },
+            "comment": "Friend invite: /invite/?code=<CODE> (English)"
+          },
+          {
+            "/": "/??/invite/*",
+            "?": { "code": "?*" },
+            "comment": "Friend invite with language: /de/invite/?code=<CODE>"
+          }
+        ]
+      }
+    ]
+  }
+}

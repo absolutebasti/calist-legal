@@ -52,6 +52,21 @@ Never rename them; the English family paths only forward to them (query and hash
   top and at the end.
 - `robots.txt` and `sitemap.xml` list the indexable pages; `404.html` and the forwarding pages stay out.
 
+## Friend invitations (`/invite/`, `/<lang>/invite/`)
+
+The app shares `https://calist.torchtechnology.de/{lang}/invite/?code=<12 hex>` (English without the language
+prefix; languages de, fr, it, es, pl, pt, nl, tr). With the app installed, iOS opens the app straight away through
+`.well-known/apple-app-site-association` (team `YPWP5W574Q`, bundle `de.calist.calist`). Everyone else sees the page:
+the code, "Open in Calist" (`calist://invite/<CODE>`, hidden on Android, which has no link handler), "Copy code",
+the store badge for the device, and how to enter the code under Community → Friends.
+
+- The ten pages are generated: edit the strings in `tools/build_invite.py`, then run `python3 tools/build_invite.py`.
+  Never edit `invite/index.html` or `<lang>/invite/index.html` by hand.
+- The wording follows the app's share message and tab labels (`leagueInviteMessage`, `communityTab`,
+  `leagueFriends` in the app's `lib/l10n/app_*.arb`). The pages are `noindex`; the code never leaves the browser.
+- The path shape is a contract with the app (`lib/data/community/community_invite_links.dart` and
+  `ios/Runner/AppDelegate.swift`): changing it here breaks every link already shared.
+
 Provider: TORCHTECHNOLOGY LTD · 25 Martiou 27, D. Michael Tower, Flat/Office 105A ·
 Egkomi, 2408 Nicosia, Republic of Cyprus · hello@torchtechnology.de
 
