@@ -28,13 +28,29 @@ sees only its own store button.
 
 ## Legal and help pages
 
-- **Datenschutzerklärung / Privacy Policy** → [`datenschutz.html`](./datenschutz.html)
-- **Nutzungsbedingungen / Terms of Use** → [`nutzungsbedingungen.html`](./nutzungsbedingungen.html)
-- **Impressum / Legal Notice** → [`impressum.html`](./impressum.html)
-- **Konto löschen / Delete account** → [`konto-loeschen.html`](./konto-loeschen.html)
-- **Support** → [`support.html`](./support.html)
+Same pages and footer as every app of the Torch family (reference: SlopeTrack, https://slopetrack.torchtechnology.de):
 
-The legal addresses are listed in App Store Connect, Google Play and the app itself. Never rename them.
+| Page | Address (canonical, listed in the stores and the app) | Family path (forwards, `noindex`) |
+|---|---|---|
+| Datenschutzerklärung / Privacy policy | [`datenschutz.html`](./datenschutz.html) | `privacy.html` |
+| Nutzungsbedingungen / Terms of use | [`nutzungsbedingungen.html`](./nutzungsbedingungen.html) | `terms.html` |
+| Impressum / Legal notice | [`impressum.html`](./impressum.html) | `imprint.html` |
+| Konto löschen / Delete account (Google Play's web link) | [`konto-loeschen.html`](./konto-loeschen.html) | `delete-account.html` |
+| Support | [`support.html`](./support.html) | – |
+| Not found | [`404.html`](./404.html) | – |
+
+The German addresses are listed in App Store Connect, Google Play and the app itself (`lib/core/config/backend.dart`).
+Never rename them; the English family paths only forward to them (query and hash kept).
+
+- **One frame for all of them:** `style.css` (app tokens, Barlow logo) and `lang.js` (language: `?lang=` → last choice
+  `cl-lang` → browser; the button shows the current language). Top bar: logo, Support · Datenschutz · Nutzung ·
+  Impressum, language. Footer: Impressum · Datenschutz · Nutzungsbedingungen · Support · Konto löschen, © line,
+  language. The landing page has the same footer order and language menu.
+- **Legal notice:** the Cyprus canon, word for word the SlopeTrack text (`Ski/docs/imprint.html`) with the app name
+  swapped. Never § 5 DDG or § 18 MStV. Copy company data from there, never type it.
+- **German is binding, English beside it.** Change both language blocks together and update the "Stand" line at the
+  top and at the end.
+- `robots.txt` and `sitemap.xml` list the indexable pages; `404.html` and the forwarding pages stay out.
 
 Provider: TORCHTECHNOLOGY LTD · 25 Martiou 27, D. Michael Tower, Flat/Office 105A ·
 Egkomi, 2408 Nicosia, Republic of Cyprus · hello@torchtechnology.de
