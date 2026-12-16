@@ -86,6 +86,10 @@ video.fill.on{opacity:1}
 .langsel li button{display:flex;justify-content:space-between;width:100%;padding:10px 12px;border:0;border-radius:9px;background:none;color:var(--paper);font:inherit;font-size:15px;text-align:left;cursor:pointer}
 .langsel li button:hover{background:rgba(255,255,255,.06)}
 .langsel li button[aria-pressed=true]:after{content:"✓";color:var(--accent)}
+/* Footer: the same language menu, opening upwards, on every screen size. */
+footer .langsel{display:inline-block;margin-top:4px}
+footer .langsel>button{height:44px;padding:0 14px;border-color:var(--hair)}
+footer .langsel ul{top:auto;bottom:52px;left:50%;right:auto;transform:translateX(-50%);text-align:left}
 /* 44 px touch target; the negative margin puts the icon itself on the page edge. */
 .burger{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-13px;padding:0;border:0;background:none;color:#fff;cursor:pointer}
 .burger svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;fill:none}
@@ -472,8 +476,9 @@ footer a:hover{color:var(--paper)}
 
 <footer>
   <a class="logo" href="./" aria-label="Calist"><svg class="logomark" viewBox="-337.7 -390 675.5 780" aria-hidden="true"><path fill-rule="evenodd" d="M0.0 -390.0 L337.7 -195.0 L337.7 195.0 L0.0 390.0 L-337.7 195.0 L-337.7 -195.0 Z M-289.7 -167.3 L-289.7 167.3 L0.0 334.6 L289.7 167.3 L289.7 -167.3 L0.0 -334.6 Z"/><path d="M-113.4 55.7Q-113.4 45.3 -112.6 40.1L-102.6 -40.9Q-99 -71.3 -82.8 -94.6Q-66.5 -117.8 -40.7 -130.7Q-14.8 -143.5 17.2 -143.5Q61.7 -143.5 87.6 -121.1Q113.4 -98.6 113.4 -60.5Q113.4 -56.5 112.6 -46.9Q112.6 -45.3 110.8 -44.1Q109 -42.9 106.6 -42.5L44.5 -38.5H43.3Q38.5 -38.5 39.3 -42.9Q39.7 -44.9 39.7 -48.9Q39.7 -62.9 31.7 -70.9Q23.6 -79 9.6 -79Q-6 -79 -16.6 -69.1Q-27.3 -59.3 -29.3 -42.9L-39.7 43.3Q-40.1 45.3 -40.1 49.3Q-40.1 62.9 -31.9 70.9Q-23.6 79 -10 79Q5.6 79 16 69.1Q26.5 59.3 28.5 43.3Q28.9 41.3 30.5 39.9Q32.1 38.5 34.9 38.9L96.2 42.1Q101.8 42.9 101.4 46.1Q97.8 75 81.8 97Q65.7 119 39.9 131.3Q14 143.5 -18 143.5Q-62.1 143.5 -87.8 119.7Q-113.4 95.8 -113.4 55.7Z"/></svg><span>CALIST</span></a>
-  <nav aria-label="Seiten" data-en-label="Pages"><a href="support.html">Support</a><a href="datenschutz.html" data-en="Privacy">Datenschutz</a><a href="nutzungsbedingungen.html" data-en="Terms">Nutzungsbedingungen</a><a href="impressum.html" data-en="Legal notice">Impressum</a><a href="konto-loeschen.html" data-en="Delete account">Konto löschen</a></nav>
+  <nav aria-label="Seiten" data-en-label="Pages"><a href="impressum.html" data-en="Legal notice">Impressum</a><a href="datenschutz.html" data-en="Privacy">Datenschutz</a><a href="nutzungsbedingungen.html" data-en="Terms">Nutzungsbedingungen</a><a href="support.html">Support</a><a href="konto-loeschen.html" data-en="Delete account">Konto löschen</a></nav>
   <p>© 2026 TORCHTECHNOLOGY LTD · <a href="mailto:hello@torchtechnology.de">hello@torchtechnology.de</a></p>
+  <div class="langsel"><button type="button" aria-haspopup="true" aria-expanded="false" aria-label="Sprache" data-en-label="Language"><span class="cur">DE</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg></button><ul hidden><li><button type="button" data-l="de" lang="de">Deutsch</button></li><li><button type="button" data-l="en" lang="en">English</button></li></ul></div>
   <p class="fine" data-en="App screens show sample data.">App-Screens mit Beispieldaten.</p>
   <p class="fine" lang="en">Apple, the Apple logo, iPhone and Apple Watch are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
 </footer>
@@ -498,7 +503,7 @@ function setLang(l){
   document.querySelectorAll('img[data-badge]').forEach(function(el){el.src='img/app-store-'+l+'.svg';});
   document.querySelectorAll('img[data-play-badge]').forEach(function(el){el.src='img/google-play-'+l+'.png';});
   document.querySelectorAll('button[data-l]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l);});
-  document.querySelector('#langsel .cur').textContent=l.toUpperCase();
+  document.querySelectorAll('.langsel .cur').forEach(function(c){c.textContent=l.toUpperCase();});
   document.title=l==='en'?'Calist – Calisthenics app for iPhone, Apple Watch and Android':'Calist – Calisthenics-App für iPhone, Apple Watch und Android';
 }
 // Language: ?lang= forces one, then the last choice (shared with the legal pages), then the browser.
@@ -506,10 +511,10 @@ var q=/[?&]lang=(de|en)\b/.exec(location.search),saved=null;
 try{saved=localStorage.getItem('cl-lang');}catch(e){}
 var lang=q?q[1]:(saved||(/^de\b/i.test(navigator.language||'de')?'de':'en'));
 setLang(lang);
-var langsel=document.getElementById('langsel'),langBtn=langsel.querySelector('button'),langList=document.getElementById('langlist');
-function langMenu(open){langList.hidden=!open;langBtn.setAttribute('aria-expanded',open);}
-langBtn.addEventListener('click',function(){langMenu(langList.hidden);});
-document.addEventListener('click',function(e){if(!langsel.contains(e.target))langMenu(false);});
+// Language menus (top bar and footer): the button shows the current language.
+function langMenu(open,sel){document.querySelectorAll('.langsel').forEach(function(s){var on=open&&s===sel;s.querySelector('ul').hidden=!on;s.querySelector(':scope>button').setAttribute('aria-expanded',on);});}
+document.querySelectorAll('.langsel').forEach(function(s){s.querySelector(':scope>button').addEventListener('click',function(){langMenu(s.querySelector('ul').hidden,s);});});
+document.addEventListener('click',function(e){if(!e.target.closest('.langsel'))langMenu(false);});
 document.querySelectorAll('button[data-l]').forEach(function(b){b.addEventListener('click',function(){lang=b.dataset.l;try{localStorage.setItem('cl-lang',lang);}catch(e){}setLang(lang);langMenu(false);});});
 
 // Top bar: solid once the page scrolls or the menu is open.
