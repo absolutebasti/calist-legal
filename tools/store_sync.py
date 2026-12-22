@@ -4,7 +4,7 @@
 Runs daily and on demand from .github/workflows/store.yml. Never type these values into the HTML by hand:
 the script owns everything between the <!--store:…--> markers and rewrites it from Apple's public lookup.
 
-Rating rule (same as SlopeTrack): show the pill only with at least 5 ratings in the German store and an
+Rating rule (same as PowderTrack): show the pill only with at least 5 ratings in the German store and an
 average of 4.0 or more; stars below the rounded average are dimmed. No rating count is shown.
 """
 import html

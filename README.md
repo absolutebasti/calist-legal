@@ -5,7 +5,7 @@ https://calist.torchtechnology.de (repo absolutebasti/calist-legal, CNAME at Hos
 
 ## Landing page (`index.html`)
 
-Built after the SlopeTrack landing page: top bar, hero with Kali's Muscle-Up clip, three facts, the four app chapters
+Built after the PowderTrack landing page: top bar, hero with Kali's Muscle-Up clip, three facts, the four app chapters
 (Training, Skills, Community, Progress), the Skill wall, four tiles, "What's new", closing download point and footer.
 A download point is on every screen (store badges, QR code and dock on desktop, download bar on phones), and each phone
 sees only its own store button.
@@ -28,7 +28,7 @@ sees only its own store button.
 
 ## Legal and help pages
 
-Same pages and footer as every app of the Torch family (reference: SlopeTrack, https://slopetrack.torchtechnology.de):
+Same pages and footer as every app of the Torch family (reference: PowderTrack, https://powdertrack.torchtechnology.de):
 
 | Page | Address (canonical, listed in the stores and the app) | Family path (forwards, `noindex`) |
 |---|---|---|
@@ -46,8 +46,9 @@ Never rename them; the English family paths only forward to them (query and hash
   `cl-lang` → browser; the button shows the current language). Top bar: logo, Support · Datenschutz · Nutzung ·
   Impressum, language. Footer: Impressum · Datenschutz · Nutzungsbedingungen · Support · Konto löschen, © line,
   language. The landing page has the same footer order and language menu.
-- **Legal notice:** the Cyprus canon, word for word the SlopeTrack text (`Ski/docs/imprint.html`) with the app name
-  swapped. Never § 5 DDG or § 18 MStV. Copy company data from there, never type it.
+- **Legal notice:** the Cyprus canon, word for word the PowderTrack text
+  (https://powdertrack.torchtechnology.de/imprint.html) with the app name swapped. Never § 5 DDG or § 18 MStV. Copy
+  company data from there, never type it.
 - **German is binding, English beside it.** Change both language blocks together and update the "Stand" line at the
   top and at the end.
 - `robots.txt` and `sitemap.xml` list the indexable pages; `404.html` and the forwarding pages stay out.
